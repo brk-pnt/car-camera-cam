@@ -5,12 +5,12 @@
 #include "hal/gpio_types.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+
 #include "led/led.hpp"
+#include "config/default.cfg.h"
 
 #define PIN_MASK(pin) 1ULL << pin 
 
-#define INT_PIN GPIO_NUM_13
-#define LED_PIN GPIO_NUM_33
 
 LED led(LED_PIN);
 
