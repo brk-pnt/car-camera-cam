@@ -5,9 +5,15 @@
 #include "hal/gpio_types.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "led/led.hpp"
+
+#define PIN_MASK(pin) 1ULL << pin 
 
 #define INT_PIN GPIO_NUM_13
-#define PIN_MASK(pin) 1ULL << pin 
+#define LED_PIN GPIO_NUM_33
+
+LED led(LED_PIN);
+
 
 void hibernate() 
 {
@@ -39,10 +45,10 @@ void wakeUpHandler()
 
 
 static const char* mainTag = "Main";
-void app_main() 
+extern "C" void app_main() 
 {
     ESP_LOGI(mainTag, "Wake Up");
-
+    /*
     uint32_t causes = esp_sleep_get_wakeup_causes();
     ESP_LOGI(mainTag, "Wakeup Causes = 0x%08lx", (unsigned long)causes);
 
@@ -54,5 +60,8 @@ void app_main()
     {
         powerUpHandler();
     }
-
+    */
+    led.turnOn();
+    vTaskDelay(pdMS_TO_TICKS(5000));
+    led.turnOff();
 }
