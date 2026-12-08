@@ -3,8 +3,9 @@
 
 #include "led/led.hpp"
 
-#define PIN_MASK(pin) 1ULL << pin 
+#define TAG "LED"
 
+#define PIN_MASK(pin) 1ULL << pin
 
 LED::LED(const uint8_t pin)
 {
@@ -26,3 +27,5 @@ void LED::turnOff()
 {
     gpio_set_level(pinNumber, 1);
 }
+
+#undef TAG
