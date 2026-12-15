@@ -1,0 +1,5 @@
+{
+    "name": "timelapse_controller",
+    "version": "1.0.0",
+    "dependencies": {"controller" : "*"}
+}
