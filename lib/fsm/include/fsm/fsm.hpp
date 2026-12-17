@@ -2,8 +2,8 @@
 
 #include <cstddef>
 #include <cstdint>
-#include "event/event.hpp"
 
+#include "event/event.hpp"
 
 class Fsm
 {
